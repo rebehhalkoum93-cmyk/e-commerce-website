@@ -1,0 +1,178 @@
+.shop-category {
+  width: 100%;
+  padding: 30px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fafafa;
+}
+
+.shop-category > img {
+  width: 100%;
+  max-height: 250px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.shopcategory-indexsort {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  font-size: 16px;
+  color: #555;
+}
+
+.shopcategory-indexsort span {
+  font-weight: 600;
+  color: #111;
+}
+
+.shopcategory-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #333;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.shopcategory-sort:hover {
+  border-color: #aaa;
+  background-color: #f5f5f5;
+}
+
+.shopcategory-sort img {
+  width: 14px;
+  height: 14px;
+}
+
+.shopcategory-products {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 per row */
+  gap: 25px;
+  margin-top: 20px;
+}
+
+/* Product card */
+.shopcategory-products .item {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.shopcategory-products .item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.shopcategory-products .item img {
+  max-width: 100%;
+  height: 180px;
+  object-fit: contain;
+  margin-bottom: 12px;
+  transition: transform 0.3s ease;
+}
+
+.shopcategory-products .item:hover img {
+  transform: scale(1.05);
+}
+
+.shopcategory-products .item h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 8px 0;
+  text-align: center;
+  color: #222;
+}
+
+.shopcategory-products .item p {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .shopcategory-products {
+    grid-template-columns: repeat(3, 1fr); /* tablets */
+  }
+}
+
+@media (max-width: 768px) {
+  .shopcategory-products {
+    grid-template-columns: repeat(2, 1fr); /* mobile */
+  }
+}
+
+/* ... (your existing CSS above) ... */
+
+@media (max-width: 500px) {
+  /* Reduce overall section padding on small screens */
+  .shop-category {
+    padding: 20px 15px; /* Less padding on the sides */
+  }
+
+  /* Adjust the banner image for mobile */
+  .shop-category > img {
+    max-height: 150px; /* Smaller banner */
+    margin-bottom: 15px;
+  }
+
+  /* Stack the index/sort bar vertically if needed and adjust fonts */
+  .shopcategory-indexsort {
+    flex-direction: column; /* Stack elements on top of each other */
+    align-items: flex-start; /* Align to the left */
+    gap: 10px; /* Add space between the stacked elements */
+    margin-bottom: 15px;
+    font-size: 14px; /* Slightly smaller text */
+  }
+
+  /* Make the sort button more compact */
+  .shopcategory-sort {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+
+  /* The key part: Ensure 2 columns and reduce the gap between them */
+  .shopcategory-products {
+    grid-template-columns: repeat(2, 1fr); /* 2 per row */
+    gap: 15px; /* Reduce the gap between items */
+  }
+
+  /* Make each product card more compact */
+  .shopcategory-products .item {
+    padding: 10px; /* Less internal padding */
+    border-radius: 12px; /* Slightly smaller radius */
+  }
+
+  /* Adjust image size inside the card to save space */
+  .shopcategory-products .item img {
+    height: 120px; /* Smaller product image */
+    margin-bottom: 8px;
+  }
+
+  /* Reduce text size on product cards for mobile */
+  .shopcategory-products .item h3 {
+    font-size: 13px;
+    margin: 5px 0;
+  }
+
+  .shopcategory-products .item p {
+    font-size: 12px;
+  }
+}

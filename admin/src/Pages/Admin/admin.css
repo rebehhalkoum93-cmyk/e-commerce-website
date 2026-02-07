@@ -1,0 +1,33 @@
+.admin {
+  display: flex;
+
+}
+
+
+
+/* Responsive tweaks */
+
+
+@media (max-width: 800px) {
+  .admin {
+    flex-direction: column;
+  }
+
+  .admin .sidebar {
+    flex: none;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  .admin .routes {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 500px) {
+  .admin .routes {
+    padding: 15px;
+  }
+}

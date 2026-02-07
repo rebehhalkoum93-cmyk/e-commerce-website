@@ -1,0 +1,118 @@
+.new-collections {
+  padding: 50px 80px;
+  text-align: center;
+}
+
+.new-collections h1 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 40px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  position: relative;
+  display: inline-block;
+}
+
+/* underline decoration under the title */
+.new-collections h1::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;      /* shorter underline */
+  height: 3px;
+  background: black;
+  border-radius: 2px;
+}
+
+/* grid for products */
+.collections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  justify-items: center; /* center smaller cards */
+}
+
+/* each product card */
+.item {
+  max-width: 220px;        /* controls item size */
+  text-align: center;
+  padding: 15px;
+  border-radius: 12px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  background: #fff;
+}
+
+.item img {
+  width: 100%;
+  max-width: 200px;        /* controls image size */
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.item h2 {
+  font-size: 1.2rem;
+  margin-top: 10px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.item p {
+  margin-top: 5px;
+  font-size: 1rem;
+  color: #666;
+}
+
+.item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0px 6px 20px rgba(0,0,0,0.15);
+}
+
+@media (max-width: 1280px) {
+  .collections {
+    grid-template-columns: repeat(3, 1fr); /* 3 per row */
+  }
+}
+
+@media (max-width: 1024px) {
+  .collections {
+    grid-template-columns: repeat(2, 1fr); /* 2 per row */
+  }
+}
+
+@media (max-width: 800px) {
+  .collections {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 500px) {
+  .collections {
+    grid-template-columns: repeat(2, 1fr); /* 2 items per row */
+    gap: 15px;
+  }
+
+  .item {
+    max-width: 150px;   /* plus petit */
+    padding: 10px;
+  }
+
+  .item img {
+    max-width: 140px;   /* image plus petite */
+  }
+
+  .item h2 {
+    font-size: 1rem;
+  }
+
+  .item p {
+    font-size: 0.9rem;
+  }
+  .new-collections {
+  padding: 0px 0px;
+  text-align: center;
+}
+}
